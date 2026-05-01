@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-green: 16 185 129; /* Emerald 500 */
+    --color-primary-blue: 59 130 246; /* Blue 500 */
+    --color-bg-dark: 15 23 42; /* Slate 900 */
+    --color-card-dark: 30 41 59; /* Slate 800 */
+  }
+}
