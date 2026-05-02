@@ -74,6 +74,7 @@ export default function AdminDashboard() {
           title="Nouveau Pronostic" 
           subtitle="Publier un pick expert sur l'application"
           color="emerald"
+          onPress={() => router.push('/(admin)/add-prediction')}
         />
 
         <AdminCard 

@@ -6,16 +6,23 @@ export interface User {
   isBanned: boolean;
 }
 
+export type PredictionStatus = 'Validé' | 'En cours' | 'Perdu';
+
 export interface Prediction {
   id: string;
-  adminId: string;
-  sport: 'Football' | 'NBA' | 'Tennis';
-  eventName: string;
-  startTime: string;
-  predictionLabel: string;
-  odds: string;
-  analysis: string | null;
-  status: 'pending' | 'won' | 'lost' | 'void';
+  _id?: string;
+  sport: 'Football' | 'Tennis' | 'Basketball';
+  championship: string;
+  team1: string;
+  team2: string;
+  score1: number;
+  score2: number;
+  odds1: number;
+  odds2: number;
+  date: string;
+  time: string;
+  probability: number;
+  status: PredictionStatus;
 }
 
 export interface BankrollEntry {

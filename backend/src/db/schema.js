@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, boolean, decimal, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, boolean, decimal, timestamp, integer } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -12,13 +12,18 @@ export const users = pgTable("users", {
 export const predictions = pgTable("predictions", {
   id: uuid("id").defaultRandom().primaryKey(),
   adminId: uuid("admin_id").references(() => users.id).notNull(),
-  sport: text("sport").notNull(), // Football, NBA, Tennis
-  eventName: text("event_name").notNull(),
-  startTime: timestamp("start_time").notNull(),
-  predictionLabel: text("prediction_label").notNull(),
-  odds: decimal("odds").notNull(),
-  analysis: text("analysis"),
-  status: text("status").default("pending").notNull(), // pending, won, lost, void
+  sport: text("sport").notNull(), // Football, Tennis, Basketball
+  championship: text("championship").notNull(),
+  team1: text("team_1").notNull(),
+  team2: text("team_2").notNull(),
+  score1: integer("score_1").default(0).notNull(),
+  score2: integer("score_2").default(0).notNull(),
+  odds1: decimal("odds_1").notNull(),
+  odds2: decimal("odds_2").notNull(),
+  date: text("date").notNull(),
+  time: text("time").notNull(),
+  probability: integer("probability").notNull(),
+  status: text("status").default("En cours").notNull(), // Validé, En cours, Perdu
 });
 
 export const bankrollEntries = pgTable("bankroll_entries", {

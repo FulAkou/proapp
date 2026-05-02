@@ -1,7 +1,7 @@
-import { Stack, useRouter } from 'expo-router';
-import { TouchableOpacity, Text } from 'react-native';
-import { useAuth } from '../../providers/AuthProvider';
-import React from 'react';
+import { Stack, useRouter } from "expo-router";
+import React from "react";
+import { Text, TouchableOpacity } from "react-native";
+import { useAuth } from "../../providers/AuthProvider";
 
 const AdminLayout = () => {
   const router = useRouter();
@@ -9,29 +9,29 @@ const AdminLayout = () => {
 
   const handleLogout = async () => {
     await signOut();
-    router.replace('/(auth)/login');
+    router.replace("/(auth)/login");
   };
 
   return (
     <Stack
       screenOptions={{
         headerStyle: {
-          backgroundColor: '#020617', // slate-950
+          backgroundColor: "#020617", // slate-950
         },
-        headerTintColor: '#fff',
-        contentStyle: { backgroundColor: '#020617' },
+        headerTintColor: "#fff",
+        contentStyle: { backgroundColor: "#020617" },
       }}
     >
-      <Stack.Screen 
-        name="index" 
-        options={{ 
-          title: 'Dashboard Admin',
+      <Stack.Screen
+        name="index"
+        options={{
+          title: "Dashboard Admin",
           headerRight: () => (
             <TouchableOpacity onPress={handleLogout}>
               <Text className="text-red-500 font-bold">Déconnexion</Text>
             </TouchableOpacity>
-          )
-        }} 
+          ),
+        }}
       />
     </Stack>
   );
