@@ -17,7 +17,7 @@ const seedData = async () => {
       .insert(users)
       .values({
         username: "admin_elite",
-        email: "admin@smarttip.comm",
+        email: "admin@smarttip.com",
         passwordHash: passHash,
         role: "admin",
       })
