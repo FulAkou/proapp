@@ -12,6 +12,7 @@ const registerSchema = z.object({
   username: z.string().min(3, "Le nom d'utilisateur doit contenir au moins 3 caractères"),
   email: z.string().email("Email invalide"),
   password: z.string().min(6, "Le mot de passe doit contenir au moins 6 caractères"),
+  role: z.enum(['user', 'admin']).optional(),
 });
 
 const loginSchema = z.object({
@@ -21,11 +22,16 @@ const loginSchema = z.object({
 
 router.post('/register', async (req, res) => {
   try {
-    const { username, email, password } = registerSchema.parse(req.body);
+    const { username, email, password, role } = registerSchema.parse(req.body);
 
     const existingUser = await db.select().from(users).where(eq(users.email, email));
     if (existingUser.length > 0) {
       return res.status(400).json({ error: 'Cet email est déjà utilisé' });
+    }
+
+    const existingUsername = await db.select().from(users).where(eq(users.username, username));
+    if (existingUsername.length > 0) {
+      return res.status(400).json({ error: 'Ce nom d\'utilisateur est déjà utilisé' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -34,12 +40,13 @@ router.post('/register', async (req, res) => {
       username,
       email,
       passwordHash,
-      role: 'user', // Default role
+      role: role || 'user',
     }).returning({
       id: users.id,
       username: users.username,
       email: users.email,
       role: users.role,
+      isBanned: users.isBanned,
     });
 
     const token = jwt.sign(
@@ -53,7 +60,7 @@ router.post('/register', async (req, res) => {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: error.errors[0].message });
     }
-    res.status(500).json({ error: 'Erreur lors de la création du compte' });
+    res.status(500).json({ error: error.message || 'Erreur lors de la création du compte' });
   }
 });
 
@@ -89,6 +96,7 @@ router.post('/login', async (req, res) => {
         username: user.username,
         email: user.email,
         role: user.role,
+        isBanned: user.isBanned,
       },
       token
     });
